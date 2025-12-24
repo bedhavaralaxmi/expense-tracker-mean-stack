@@ -1,0 +1,39 @@
+<div class="add-expense-card">
+  <h3>Add Expense</h3>
+
+  <form (ngSubmit)="addExpense()">
+    <div class="form-group">
+      <label for="category">Category</label>
+      <select [(ngModel)]="category" name="category" required>
+        <option value="" disabled selected>Select category</option>
+        <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+      </select>
+      <span *ngIf="!category && successMessage === '❌ Please fill all fields'" class="error">Category is required</span>
+    </div>
+
+    <div class="form-group">
+      <label>Title:</label>
+      <input type="text" [(ngModel)]="title" name="title" placeholder="Title">
+      <span *ngIf="titleError" class="error">{{ titleError }}</span>
+    </div>
+
+    <div class="form-group">
+      <label>Amount:</label>
+      <input type="number" [(ngModel)]="amount" name="amount" placeholder="Amount" min="1">
+      <span *ngIf="amountError" class="error">{{ amountError }}</span>
+    </div>
+
+    <div class="form-group">
+      <label>Date:</label>
+      <input type="date" [(ngModel)]="date" name="date" max="{{ todayDate }}">
+      <span *ngIf="dateError" class="error">{{ dateError }}</span>
+    </div>
+
+    <button type="submit" class="add-btn">Add</button>
+  </form>
+
+  <p *ngIf="successMessage"
+     [ngClass]="{'error': successMessage.startsWith('❌'), 'success': successMessage.startsWith('✅')}">
+    {{ successMessage }}
+  </p>
+</div>

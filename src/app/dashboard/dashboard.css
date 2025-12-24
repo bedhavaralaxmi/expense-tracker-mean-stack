@@ -1,0 +1,4 @@
+.dashboard { max-width: 400px; margin: 20px auto; text-align: center; }
+.chart-container { margin: 20px 0; border: 1px solid #ddd; padding: 10px; border-radius: 5px; }
+canvas { max-width: 100%; }
+h2, h3 { margin: 10px 0; }

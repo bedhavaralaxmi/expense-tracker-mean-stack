@@ -1,0 +1,204 @@
+:host {
+  display: block;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: "Inter", sans-serif;
+  color: #1f2937;
+  background-color: #f9fafb;
+}
+
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 20px;
+  color: white;
+}
+
+.filters input,
+.filters select {
+  padding: 8px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  font-size: 14px;
+  outline: none;
+  transition: 0.2s ease;
+  background-color:cornflowerblue;
+  color: white;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+}
+
+.filters input:focus,
+.filters select:focus {
+  color: white;
+  box-shadow: 0 0 0 3px rgba(124,92,255,0.15);
+}
+
+.edit-card {
+  background: #ffffff;
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+  margin-bottom: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.edit-card h3 {
+  flex-basis: 100%;
+  font-size: 16px;
+  color: #4b5563;
+  margin-bottom: 4px;
+}
+
+.edit-card input {
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  flex: 1;
+  min-width: 120px;
+}
+
+.edit-card button {
+  background: linear-gradient(90deg, #6d28d9, #8b5cf6);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.edit-card button:hover {
+  background: linear-gradient(90deg, #5b21b6, #7c3aed);
+}
+
+
+.expense-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.expense-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 14px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.expense-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+
+.expense-card h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 4px 0;
+}
+
+.expense-card p {
+  font-size: 15px;
+  color: #111827;
+  font-weight: 700;
+  margin: 0;
+}
+
+.expense-card small {
+  color: #6b7280;
+  margin-bottom: 8px;
+}
+
+.expense-card button {
+  background: #f3f4f6;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 14px;
+  cursor: pointer;
+  margin-top: 4px;
+  transition: 0.2s;
+}
+
+.expense-card button:hover {
+  background: #ede9fe;
+}
+
+.expense-card button:nth-child(4) {
+  background: #fef2f2;
+}
+
+.expense-card button:nth-child(4):hover {
+  background: #fee2e2;
+}
+
+
+.total {
+  text-align: right;
+  background: #f3f4f6;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-size:1.2rem;
+  font-weight: 600;
+  color:black;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.04);
+  margin-bottom: 24px;
+}
+
+
+.charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.chart-container {
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+}
+
+.chart-container h3 {
+  font-size:1.2rem;
+  color:black;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+
+@media (max-width: 600px) {
+  .filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .edit-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .edit-card input {
+    width: 100%;
+  }
+
+  .expense-card {
+    align-items: stretch;
+  }
+
+  .total {
+    text-align: center;
+  }
+}

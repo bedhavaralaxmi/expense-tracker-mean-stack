@@ -1,0 +1,11 @@
+<header class="header">
+  <h2 class="app-title">My Expense Tracker💰</h2>
+
+  <div class="auth-actions">
+   
+    <button *ngIf="!isLoggedIn" (click)="goLogin()">Login</button>
+    <button *ngIf="!isLoggedIn" (click)="goRegister()">Register</button>
+
+    <button *ngIf="isLoggedIn" (click)="logout()">Logout</button>
+  </div>
+</header>

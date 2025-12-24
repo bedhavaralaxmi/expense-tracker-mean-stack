@@ -1,0 +1,65 @@
+<div class="expense-list-page">
+
+  <!-- Add Expense Form -->
+  <app-add-expense></app-add-expense>
+
+  <!-- Filters -->
+  <div class="filters">
+    <input type="text" [(ngModel)]="searchText" placeholder="Search by title..." (input)="applyFilters()">
+
+    <select [(ngModel)]="selectedCategory" (change)="applyFilters()">
+      <option value="">All Categories</option>
+      <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+    </select>
+
+    <select [(ngModel)]="selectedMonth" (change)="applyFilters()">
+      <option value="">All Months</option>
+      <option *ngFor="let m of months" [value]="m.value">{{ m.name }}</option>
+    </select>
+  </div>
+
+  <!-- Edit Form -->
+  <div *ngIf="editingIndex !== null" class="edit-card">
+    <h3>Edit Expense</h3>
+    <input type="text" [(ngModel)]="editTitle" placeholder="Title">
+    <input type="number" [(ngModel)]="editAmount" placeholder="Amount">
+    <input type="date" [(ngModel)]="editDate">
+    <button (click)="saveEdit()"> Save</button>
+  </div>
+
+ <h3>Expenses-List</h3>
+  <div class="expense-cards">
+    <div class="expense-card" *ngFor="let expense of filteredExpenses; let i = index">
+      <h3>{{ expense.title }}</h3>
+      <p>₹ {{ expense.amount }}</p>
+      <small>{{ expense.date }}</small>
+      <button (click)="onEdit(i)"> Edit</button>
+      <button (click)="deleteExpense(expense._id || '')">Delete</button>
+    </div>
+  </div>
+
+  <div class="total">
+    <h3>Total: ₹{{ totalAmount() }}</h3>
+  </div>
+
+  <h3>Dashboard</h3>
+  <div class="charts">
+    <div class="chart-container">
+     <h3>Category Wise expenses</h3>
+      <canvas baseChart
+              [data]="pieChartData"
+              [options]="pieChartOptions"
+              [type]="'pie'">
+      </canvas>
+    </div>
+
+    <div class="chart-container">
+      <h3>Monthly Expenses</h3>
+      <canvas baseChart
+              [data]="lineChartData"
+              [options]="lineChartOptions"
+              [type]="'line'">
+      </canvas>
+    </div>
+  </div>
+</div>

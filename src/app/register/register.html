@@ -1,0 +1,45 @@
+<div class="auth-container">
+  <h2>Create Account</h2>
+
+  <form (ngSubmit)="register()">
+
+    <!-- Email -->
+    <label for="email">Email</label>
+    <input
+      id="email"
+      type="email"
+      name="email"
+      [(ngModel)]="email"
+      placeholder="Enter your email"
+      required
+    />
+
+    <!-- Username -->
+    <label for="username">Username</label>
+    <input
+      id="username"
+      type="text"
+      name="username"
+      [(ngModel)]="username"
+      placeholder="Choose a username"
+      required
+    />
+
+    <!-- Password -->
+    <label for="password">Password</label>
+    <input
+      id="password"
+      type="password"
+      name="password"
+      [(ngModel)]="password"
+      placeholder="Create a password"
+      required
+    />
+
+    <button type="submit">Register</button>
+  </form>
+
+  <p class="switch-link">
+    Already have an account? Login
+  </p>
+</div>

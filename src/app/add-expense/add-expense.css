@@ -1,0 +1,65 @@
+.add-expense-card{
+  width: 500px;
+  margin: 30px auto;
+  background: #ffffff;
+  padding:25px;
+  border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    font-family:Arial, Helvetica, sans-serif ;
+    text-align: center;
+}
+.add-expense-card h3{
+  color:black;
+  margin-bottom: 20px;
+  font-size: 1.4rem;
+  letter-spacing: 0.5px;
+}
+.form-group{
+  margin-bottom: 18px;
+  text-align:left;
+}
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+  color: #444;
+}
+input, select {
+  width: 90%;
+  padding: 10px;
+  border: 1.5px solid #ddd;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: all 0.3s ease;
+}
+input:focus, select:focus {
+  border-color: #5a67d8;                
+  box-shadow: 0 0 6px rgba(90, 103, 216, 0.3);
+}
+.add-btn {
+  margin: 10px auto 0;
+  display: block;
+  border: none;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+    padding: 10px 20px;
+    background-color:cornflowerblue;
+    color: #ffffff;
+}
+.error {
+  color: #e53e3e;
+  font-size: 0.85rem;
+}
+
+.success {
+  color: #38a169;
+  font-weight: 500;
+}
+@media (max-width: 420px) {
+  .add-expense-card {
+    width: 90%;
+    padding: 20px;
+  }
+}
